@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack Pro — Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .services-hero{background:linear-gradient(135deg,var(--navy),var(--navy-mid));padding:80px 40px;text-align:center;}
+    .services-hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,56px);font-weight:900;color:var(--white);margin-bottom:16px;}
+    .services-hero p{color:rgba(255,255,255,.6);font-size:16px;max-width:560px;margin:0 auto;line-height:1.7;}
+    .services-grid{padding:60px 40px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;}
+    .service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 32px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;}
+    .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+    .service-icon{font-size:40px;margin-bottom:20px;}
+    .service-title{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+    .service-desc{color:var(--text-light);font-size:14px;line-height:1.7;margin-bottom:20px;}
+    .service-features{list-style:none;padding:0;}
+    .service-features li{font-size:13px;color:var(--text-mid);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+    .service-features li::before{content:"✓";color:var(--success);font-weight:700;font-size:12px;}
+    .service-features li:last-child{border-bottom:none;}
+    @media(max-width:640px){.services-hero,.services-grid{padding:48px 20px;}}
+  </style>
+</head>
+<body>
+  <script src="navbar-template.js"></script>
+
+  <div class="page-body">
+    <div class="services-hero">
+      <h1>Our Services</h1>
+      <p>Everything your school needs to manage, analyze, and communicate academic results — all in one platform.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Result Entry &amp; Management</div>
+        <p class="service-desc">Effortlessly enter, edit, and organize student scores across all subjects, grades, and terms with our intuitive dashboard.</p>
+        <ul class="service-features"><li>Bulk import via spreadsheet</li><li>Auto-grade calculation</li><li>Multi-term history</li><li>Class and subject filtering</li><li>Inline editing with instant save</li></ul>
+      </div>
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon">📈</div>
+        <div class="service-title">Performance Analytics</div>
+        <p class="service-desc">Deep visual insights into class performance, student progress over time, and subject-level trends with interactive charts.</p>
+        <ul class="service-features"><li>Student progress graphs</li><li>Class comparison reports</li><li>Subject performance heatmaps</li><li>Pass/fail trend analysis</li><li>Exportable PDF reports</li></ul>
+      </div>
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon">🔔</div>
+        <div class="service-title">Automated Notifications</div>
+        <p class="service-desc">Keep parents and students informed automatically. Send results, alerts, and progress updates via email and SMS.</p>
+        <ul class="service-features"><li>Email result delivery</li><li>SMS grade alerts</li><li>Parent portal access</li><li>Scheduled report dispatch</li><li>Custom message templates</li></ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎓</div>
+        <div class="service-title">Transcript Generation</div>
+        <p class="service-desc">Generate official, beautifully formatted academic transcripts and report cards with your school's branding in one click.</p>
+        <ul class="service-features"><li>Custom school branding</li><li>Cumulative GPA calculation</li><li>Digital signature support</li><li>PDF &amp; print-ready formats</li><li>Verified QR code authentication</li></ul>
+      </div>
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon">🔐</div>
+        <div class="service-title">Role-Based Access Control</div>
+        <p class="service-desc">Granular permissions ensure the right people see only what they need — students, teachers, admins, and parents each get tailored access.</p>
+        <ul class="service-features"><li>Admin, teacher, student roles</li><li>Parent view-only portal</li><li>Audit log of all changes</li><li>Two-factor authentication</li><li>Session management</li></ul>
+      </div>
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon">☁️</div>
+        <div class="service-title">Cloud Backup &amp; Security</div>
+        <p class="service-desc">Your data is encrypted, backed up automatically, and accessible from anywhere — no server maintenance required.</p>
+        <ul class="service-features"><li>256-bit AES encryption</li><li>Daily automated backups</li><li>99.9% uptime SLA</li><li>GDPR &amp; data compliance</li><li>Multi-device access</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="footer-template.js"></script>
+  <script src="shared.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initNavbar('services'));</script>
+</body>
+</html>

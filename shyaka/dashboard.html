@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack Pro — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    body{background:#f0ede8;}
+    .dash-header{background:var(--navy);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;}
+    .dash-welcome{color:var(--white);}
+    .dash-welcome p{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:4px;}
+    .dash-welcome h2{font-family:"Playfair Display",serif;font-size:28px;font-weight:700;}
+    .dash-welcome span{color:var(--gold);}
+    .dash-header-right{display:flex;align-items:center;gap:16px;}
+    .dash-date{color:rgba(255,255,255,.4);font-size:13px;text-align:right;}
+    .dash-print-btn{display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+    .dash-print-btn:hover{background:rgba(255,255,255,.18);}
+    .dash-print-btn svg{width:16px;height:16px;}
+    .dash-body{max-width:1200px;margin:0 auto;padding:40px;}
+    .metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:40px;}
+    .metric-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;}
+    .metric-label{font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+    .metric-val{font-family:"Playfair Display",serif;font-size:36px;font-weight:700;color:var(--navy);}
+    .metric-change{font-size:13px;margin-top:6px;}
+    .metric-change.up{color:var(--success);}.metric-change.down{color:var(--danger);}
+    .dash-grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-bottom:32px;}
+    .dash-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+    .dash-card-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .dash-card-title{font-weight:600;color:var(--navy);font-size:15px;}
+    .dash-card-action{font-size:13px;color:var(--gold);cursor:pointer;font-weight:600;}
+    .student-table{width:100%;border-collapse:collapse;}
+    .student-table th{font-size:11px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;padding:12px 16px;text-align:left;background:#faf9f6;}
+    .student-table td{padding:13px 16px;font-size:14px;color:var(--text-mid);border-bottom:1px solid var(--border);}
+    .student-table tr:last-child td{border-bottom:none;}
+    .student-table tr:hover td{background:#fafaf8;}
+    .grade-tag{display:inline-flex;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:700;}
+    .grade-a{background:#e8f5ee;color:#1a6040;}.grade-b{background:#e8eeff;color:#1a3080;}.grade-c{background:#fff8e0;color:#7a5800;}.grade-d{background:#fde8e8;color:#8a2020;}
+    .perf-bars{padding:20px 24px;}
+    .perf-subject{margin-bottom:16px;}
+    .perf-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+    .perf-name{font-size:13px;font-weight:500;color:var(--text-dark);}
+    .perf-pct{font-size:13px;font-weight:600;color:var(--navy);}
+    .perf-track{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;}
+    .perf-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--navy),var(--navy-light));transition:width 1s ease;}
+    .perf-fill.gold{background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+    .activity-list{padding:0 24px;}
+    .activity-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+    .activity-item:last-child{border-bottom:none;}
+    .activity-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+    .dot-gold{background:var(--gold);}.dot-navy{background:var(--navy);}.dot-green{background:var(--success);}
+    .activity-text{font-size:14px;color:var(--text-mid);line-height:1.5;}
+    .activity-time{font-size:12px;color:var(--text-light);margin-top:2px;}
+    .add-result-section{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:28px;}
+    .add-result-section h3{font-family:"Playfair Display",serif;font-size:20px;color:var(--navy);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+    .result-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px;}
+    .result-form-grid .form-group{margin-bottom:0;}
+    .btn-add-result{padding:13px 28px;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:var(--white);border:none;border-radius:var(--radius);font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+    .btn-add-result:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,22,40,.25);}
+    @media(max-width:900px){.dash-grid-2{grid-template-columns:1fr;}}
+    @media(max-width:640px){.dash-header,.dash-body{padding:24px 20px;}}
+  </style>
+</head>
+<body>
+  <script src="navbar-template.js"></script>
+
+  <div class="page-body" id="dash-page" style="display:none">
+    <div class="dash-header">
+      <div class="dash-welcome">
+        <p>Welcome back,</p>
+        <h2><span id="dash-user-name">User</span> 👋</h2>
+      </div>
+      <div class="dash-header-right">
+        <button class="dash-print-btn" onclick="openPrintModal('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Dashboard
+        </button>
+        <div class="dash-date" id="dash-date"></div>
+      </div>
+    </div>
+
+    <div class="dash-body">
+      <div class="add-result-section">
+        <h3>➕ Add New Student Result</h3>
+        <div class="result-form-grid">
+          <div class="form-group"><label>Student Name</label><input type="text" id="new-student-name" placeholder="Full name"/></div>
+          <div class="form-group"><label>Student ID</label><input type="text" id="new-student-id" placeholder="STU-2024-XXX"/></div>
+          <div class="form-group"><label>Class</label><input type="text" id="new-class" placeholder="e.g. JSS 3A"/></div>
+          <div class="form-group"><label>Subject</label><input type="text" id="new-subject" placeholder="e.g. JavaScript"/></div>
+          <div class="form-group"><label>Score (%)</label><input type="number" id="new-score" placeholder="0–100" min="0" max="100"/></div>
+          <div class="form-group"><label>Term</label>
+            <select id="new-term"><option>First Term 2024</option><option>Second Term 2024</option><option>Third Term 2024</option></select>
+          </div>
+        </div>
+        <button class="btn-add-result" onclick="addResult()">Save Result</button>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card"><div class="metric-label">Total Students</div><div class="metric-val" id="m-students">364</div><div class="metric-change up">↑ 12 this term</div></div>
+        <div class="metric-card"><div class="metric-label">Avg Score</div><div class="metric-val" id="m-avg">78.4%</div><div class="metric-change up">↑ 2.1% vs last term</div></div>
+        <div class="metric-card"><div class="metric-label">Pass Rate</div><div class="metric-val">91%</div><div class="metric-change up">↑ 3% improvement</div></div>
+        <div class="metric-card"><div class="metric-label">Pending Results</div><div class="metric-val" id="m-pending">12</div><div class="metric-change down">Needs attention</div></div>
+      </div>
+
+      <div class="dash-grid-2">
+        <div class="dash-card">
+          <div class="dash-card-head"><div class="dash-card-title">Recent Student Results</div><div class="dash-card-action">View All</div></div>
+          <table class="student-table" id="student-table">
+            <thead><tr><th>Student</th><th>Class</th><th>Avg Score</th><th>Grade</th></tr></thead>
+            <tbody id="student-tbody">
+              <tr><td>kansime yvan</td><td>l3 sod</td><td>92%</td><td><span class="grade-tag grade-a">A</span></td></tr>
+              <tr><td>shema frank</td><td>l3 sod</td><td>78%</td><td><span class="grade-tag grade-b">B</span></td></tr>
+              <tr><td>Ngoga james</td><td>l3 sod</td><td>65%</td><td><span class="grade-tag grade-c">C</span></td></tr>
+              <tr><td>mucyo dan</td><td>l3 sod</td><td>88%</td><td><span class="grade-tag grade-a">A</span></td></tr>
+              <tr><td>cyusa remy</td><td>l3 sod</td><td>74%</td><td><span class="grade-tag grade-b">B</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><div class="dash-card-title">Subject Performance</div><div class="dash-card-action">This Term</div></div>
+          <div class="perf-bars">
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">version control</span><span class="perf-pct">82%</span></div><div class="perf-track"><div class="perf-fill" style="width:82%"></div></div></div>
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">vue framework</span><span class="perf-pct">88%</span></div><div class="perf-track"><div class="perf-fill gold" style="width:88%"></div></div></div>
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">javascript</span><span class="perf-pct">74%</span></div><div class="perf-track"><div class="perf-fill" style="width:74%"></div></div></div>
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">website development</span><span class="perf-pct">79%</span></div><div class="perf-track"><div class="perf-fill gold" style="width:79%"></div></div></div>
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">citizenship</span><span class="perf-pct">91%</span></div><div class="perf-track"><div class="perf-fill" style="width:91%"></div></div></div>
+            <div class="perf-subject"><div class="perf-top"><span class="perf-name">computer science</span><span class="perf-pct">95%</span></div><div class="perf-track"><div class="perf-fill gold" style="width:95%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card" style="margin-bottom:28px;">
+        <div class="dash-card-head"><div class="dash-card-title">Recent Activity</div></div>
+        <div class="activity-list" id="activity-list">
+          <div class="activity-item"><div class="activity-dot dot-gold"></div><div><div class="activity-text">Result entry completed for <strong>L3 SOD — JavaScript</strong></div><div class="activity-time">2 hours ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot dot-green"></div><div><div class="activity-text">Report cards generated and sent to <strong>42 parents</strong></div><div class="activity-time">5 hours ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot dot-navy"></div><div><div class="activity-text">New student <strong>Amara Conteh</strong> registered in JSS 1A</div><div class="activity-time">Yesterday, 3:22 PM</div></div></div>
+          <div class="activity-item"><div class="activity-dot dot-gold"></div><div><div class="activity-text">Term average updated — class <strong>JSS 3A</strong> improved by 4%</div><div class="activity-time">Yesterday, 11:05 AM</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="footer-template.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    function addResult() {
+      const name = document.getElementById('new-student-name').value.trim();
+      const id = document.getElementById('new-student-id').value.trim();
+      const cls = document.getElementById('new-class').value.trim();
+      const subj = document.getElementById('new-subject').value.trim();
+      const score = parseInt(document.getElementById('new-score').value);
+      if (!name || !id || !cls || !subj || isNaN(score)) { showToast('⚠️ Please fill in all result fields.'); return; }
+      if (score < 0 || score > 100) { showToast('⚠️ Score must be between 0 and 100.'); return; }
+      const grade = scoreToGrade(score);
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${name}</td><td>${cls}</td><td>${score}%</td><td><span class="grade-tag grade-${grade.toLowerCase()}">${grade}</span></td>`;
+      const tbody = document.getElementById('student-tbody');
+      tbody.insertBefore(row, tbody.firstChild);
+      const al = document.getElementById('activity-list');
+      const item = document.createElement('div');
+      item.className = 'activity-item';
+      item.innerHTML = `<div class="activity-dot dot-gold"></div><div><div class="activity-text">New result added for <strong>${name}</strong> — ${subj}: ${score}% (${grade})</div><div class="activity-time">Just now</div></div>`;
+      al.insertBefore(item, al.firstChild);
+      const mstu = document.getElementById('m-students');
+      mstu.textContent = parseInt(mstu.textContent) + 1;
+      ['new-student-name','new-student-id','new-class','new-subject','new-score'].forEach(i => document.getElementById(i).value = '');
+      showToast('✅ Result for ' + name + ' saved successfully!');
+    }
+
+    function setDashDate() {
+      const d = new Date();
+      const el = document.getElementById('dash-date');
+      if (el) el.innerHTML = d.toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) + '<br>' + d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    }
+
+    function openPrintModal(source) {
+      const area = document.getElementById('print-area');
+      const today = new Date().toLocaleDateString('en-GB', { year:'numeric', month:'long', day:'numeric' });
+      const user = getUser();
+
+      if (source === 'dashboard') {
+        const rows = Array.from(document.querySelectorAll('#student-tbody tr')).map(tr => {
+          const cells = tr.querySelectorAll('td');
+          if (!cells.length) return '';
+          return `<tr><td style="font-weight:600">${cells[0].textContent}</td><td>${cells[1].textContent}</td><td>${cells[2].textContent}</td><td>${cells[3].textContent}</td></tr>`;
+        }).join('');
+        const mStudents = document.getElementById('m-students').textContent;
+        const mAvg = document.getElementById('m-avg').textContent;
+        const userName = user ? user.name : 'Administrator';
+
+        area.innerHTML = `
+          <div class="print-header">
+            <div class="print-logo-block"><div class="print-logo-icon">E</div><div><div class="print-logo-text">EduTrack Pro</div><div class="print-logo-sub">Dashboard Report</div></div></div>
+            <div class="print-doc-info">
+              <div class="print-doc-label">Generated By</div><div class="print-doc-val">${userName}</div>
+              <div class="print-doc-label">Date</div><div class="print-doc-val">${today}</div>
+            </div>
+          </div>
+          <div class="print-official-strip">Confidential Dashboard Summary &mdash; For Internal Use Only</div>
+          <div class="print-student-banner"><div><div class="psb-name">School Dashboard Summary</div><div class="psb-meta">Academic Term Overview &nbsp;·&nbsp; Generated ${today}</div></div></div>
+          <div class="print-summary" style="margin-bottom:24px">
+            <div class="psum-item"><div class="psum-val">${mStudents}</div><div class="psum-label">Total Students</div></div>
+            <div class="psum-item"><div class="psum-val gold">${mAvg}</div><div class="psum-label">Avg Score</div></div>
+            <div class="psum-item"><div class="psum-val">91%</div><div class="psum-label">Pass Rate</div></div>
+            <div class="psum-item"><div class="psum-val">12</div><div class="psum-label">Pending Results</div></div>
+          </div>
+          <div class="print-section-label">Recent Student Results</div>
+          <table class="print-table"><thead><tr><th>Student</th><th>Class</th><th>Avg Score</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table>
+          <div class="print-section-label" style="margin-top:20px">Subject Performance This Term</div>
+          <table class="print-table">
+            <thead><tr><th>Subject</th><th>Performance</th><th>Score</th></tr></thead>
+            <tbody>
+              ${[['Version Control',82],['Vue Framework',88],['JavaScript',74],['Website Development',79],['Citizenship',91],['Computer Science',95]].map(([subj, pct]) => {
+                const color = pct >= 80 ? '#1a7a4a' : pct >= 60 ? '#d4a017' : '#c0392b';
+                return `<tr><td style="font-weight:600">${subj}</td><td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${color};border-radius:4px"></div></div></div></td><td style="font-weight:700;color:#0a1628">${pct}%</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+          <div class="print-footer">
+            <div class="print-sig-block"><div class="print-signature-line"></div><div class="print-sig-label">Administrator</div></div>
+            <div class="print-sig-block"><div class="print-signature-line"></div><div class="print-sig-label">Principal</div></div>
+          </div>
+          <div class="print-watermark">Generated by EduTrack Pro &nbsp;·&nbsp; ${today} &nbsp;·&nbsp; Confidential — For Internal Use &nbsp;·&nbsp; edutrackpro.com</div>
+        `;
+        document.getElementById('print-modal-overlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getUser();
+      if (!user) {
+        // Not logged in — redirect to home with login modal hint
+        window.location.href = 'index.html';
+        return;
+      }
+      document.getElementById('dash-page').style.display = 'block';
+      document.getElementById('dash-user-name').textContent = user.name.split(' ')[0];
+      initNavbar('dashboard');
+      setDashDate();
+      setInterval(setDashDate, 60000);
+    });
+  </script>
+</body>
+</html>
